@@ -4,6 +4,8 @@ Mid-Level GIS Analyst based in Giza, Egypt (**B.Sc. in Earth Science**, Cairo Un
 
 - **Email:** omarabdelfatah928@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/omer-abd-el-fatah-8a492616
+- **GitHub Repo:** https://github.com/Omer928/Portfolio
+- **Live Portfolio (GitHub Pages):** https://omer928.github.io/Portfolio/
 
 ## Tech Stack
 
@@ -28,14 +30,12 @@ python scripts/qa_qc_validator.py --self-test
 
 The sample dataset includes a missing `zone_code` on `PRC-1003` and a duplicate `parcel_id` (`PRC-1002`), demonstrating automated schema and integrity checks.
 
-## Publish on GitHub Pages (3 Steps)
+## Publish on GitHub Pages
 
-1. Create a new public GitHub repository named `gis-portfolio` (or `<your-username>.github.io` for a root user site).
-2. Push this local repository:
-   ```bash
-   git remote add origin https://github.com/<your-username>/gis-portfolio.git
-   git push -u origin main
-   ```
-3. In GitHub, open **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, select **`main` / `/ (root)`**, and click **Save**.
+Once pushed to [Omer928/Portfolio](https://github.com/Omer928/Portfolio):
+
+1. Open **Settings → Pages → Build and deployment** in GitHub.
+2. Set **Source** to **Deploy from a branch**, select **`main` / `/ (root)`**, and click **Save**.
+3. Your site will go live at **https://omer928.github.io/Portfolio/**.
 
 *Note: All project summaries are sanitized case studies; no personal phone number or confidential client data is included in this repository.*
