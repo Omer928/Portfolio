@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "name": "sample_parcels",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "PRC-1001",
+        "land_use": "Residential",
+        "zone_code": "R1",
+        "area_sqm": 420.5,
+        "qa_status": "Verified"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[31.2010, 30.0110], [31.2012, 30.0110], [31.2012, 30.0112], [31.2010, 30.0112], [31.2010, 30.0110]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "PRC-1002",
+        "land_use": "Utility",
+        "zone_code": "U2",
+        "area_sqm": 185.0,
+        "qa_status": "Verified"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[31.2015, 30.0110], [31.2017, 30.0110], [31.2017, 30.0111], [31.2015, 30.0111], [31.2015, 30.0110]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "PRC-1003",
+        "land_use": "Commercial",
+        "zone_code": null,
+        "area_sqm": 610.2,
+        "qa_status": "Pending"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[31.2020, 30.0110], [31.2023, 30.0110], [31.2023, 30.0112], [31.2020, 30.0112], [31.2020, 30.0110]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "PRC-1002",
+        "land_use": "Green Space",
+        "zone_code": "G1",
+        "area_sqm": 950.0,
+        "qa_status": "Pending"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[31.2025, 30.0110], [31.2028, 30.0110], [31.2028, 30.0113], [31.2025, 30.0113], [31.2025, 30.0110]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "PRC-1005",
+        "land_use": "Agricultural",
+        "zone_code": "A1",
+        "area_sqm": 1480.7,
+        "qa_status": "Verified"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[31.2030, 30.0110], [31.2035, 30.0110], [31.2035, 30.0113], [31.2030, 30.0113], [31.2030, 30.0110]]]
+      }
+    }
+  ]
+}
