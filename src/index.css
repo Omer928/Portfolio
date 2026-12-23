@@ -1,0 +1,423 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Dark Mode — "Basalt & Survey Ink" (Default) */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #121311;
+  --bg-surface: #1a1c19;
+  --bg-elevated: #232622;
+  --border-subtle: #2c302b;
+  --border-strong: #424740;
+  --text-primary: #efece6;
+  --text-secondary: #9a9b94;
+  --text-muted: #6e706a;
+  --accent-primary: #d4653b;
+  --accent-primary-hover: #bf562e;
+  --accent-secondary: #6b8f71;
+  --accent-highlight: #c9a25b;
+  --on-accent: #fcfbf8;
+
+  --contour-stroke: rgba(239, 236, 230, 0.06);
+  --contour-index: rgba(212, 101, 59, 0.15);
+  --graticule-stroke: rgba(239, 236, 230, 0.05);
+  --accent-primary-soft: rgba(212, 101, 59, 0.14);
+  --accent-secondary-soft: rgba(107, 143, 113, 0.14);
+  --accent-highlight-soft: rgba(201, 162, 91, 0.14);
+  --card-hover-shadow: 0 10px 26px rgba(10, 11, 9, 0.42);
+  --modal-scrim: rgba(18, 19, 17, 0.84);
+  --map-tile-filter: sepia(12%) brightness(0.92) contrast(1.05);
+}
+
+/* Light Mode — "Archival Topographic Paper" */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f4f1ea;
+  --bg-surface: #fcfbf8;
+  --bg-elevated: #eae5d9;
+  --border-subtle: #d8d2c5;
+  --border-strong: #b5aea0;
+  --text-primary: #1c1e1b;
+  --text-secondary: #5a5d56;
+  --text-muted: #82857e;
+  --accent-primary: #b84a27;
+  --accent-primary-hover: #9d3d1e;
+  --accent-secondary: #3d6b52;
+  --accent-highlight: #8c6a2b;
+  --on-accent: #fcfbf8;
+
+  --contour-stroke: rgba(28, 30, 27, 0.08);
+  --contour-index: rgba(184, 74, 39, 0.15);
+  --graticule-stroke: rgba(28, 30, 27, 0.06);
+  --accent-primary-soft: rgba(184, 74, 39, 0.11);
+  --accent-secondary-soft: rgba(61, 107, 82, 0.11);
+  --accent-highlight-soft: rgba(140, 106, 43, 0.12);
+  --card-hover-shadow: 0 10px 26px rgba(28, 30, 27, 0.09);
+  --modal-scrim: rgba(28, 30, 27, 0.56);
+  --map-tile-filter: sepia(16%) saturate(0.85) contrast(0.98);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-highlight: var(--accent-highlight);
+  --color-on-accent: var(--on-accent);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    position: relative;
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tactile archival paper grain overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 240px 240px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary-soft);
+    color: var(--text-primary);
+  }
+}
+
+/* Matte Cartographic Surfaces & Neatlines */
+.studio-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.studio-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--on-accent);
+  border: 1px solid var(--accent-primary);
+  transition:
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition:
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.crosshair-surface {
+  cursor: crosshair;
+}
+
+/* Crisp hairline survey pulse (no neon bloom) */
+@keyframes survey-ping {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.85;
+  }
+  85%, 100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.radar-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1px solid var(--accent-secondary);
+  animation: survey-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Isometric Hero Card Stage */
+.iso-stage {
+  perspective: 1200px;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Leaflet + Tailwind v4 overrides styled as precision survey instruments */
+.leaflet-container {
+  background: var(--bg-canvas) !important;
+  font-family: var(--font-sans) !important;
+  cursor: crosshair !important;
+}
+
+.leaflet-tile-pane {
+  filter: var(--map-tile-filter);
+  transition: filter 0.25s ease;
+}
+
+.leaflet-container img.leaflet-tile,
+.leaflet-container img.leaflet-marker-icon,
+.leaflet-container img.leaflet-marker-shadow {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: var(--card-hover-shadow) !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  font-family: var(--font-mono) !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--bg-elevated) !important;
+  color: var(--accent-primary) !important;
+}
+
+.leaflet-control-attribution {
+  background: var(--bg-surface) !important;
+  color: var(--text-muted) !important;
+  border-top: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  font-size: 10px !important;
+  font-family: var(--font-mono) !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--card-hover-shadow) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle);
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--accent-primary) !important;
+}
+
+.leaflet-tooltip {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--card-hover-shadow) !important;
+  padding: 4px 8px !important;
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: var(--border-subtle) !important;
+}
+
+.survey-popup {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  min-width: 175px;
+  color: var(--text-secondary);
+}
+
+.survey-popup__title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.survey-popup__val {
+  color: var(--text-primary);
+}
+
+.survey-popup__status {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.survey-popup__status--verified {
+  color: var(--accent-secondary);
+}
+
+.survey-popup__status--pending {
+  color: var(--accent-primary);
+}
+
+/* Crisp geometric survey pins (no neon glow) */
+.gis-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.gis-pin {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gis-pin-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--accent-primary);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gis-pin-core {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 2px 6px rgba(10, 11, 9, 0.35);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gis-pin:hover .gis-pin-core,
+.gis-pin--active .gis-pin-core {
+  transform: scale(1.28);
+}
+
+.gis-pin--active .gis-pin-ring {
+  opacity: 0.75;
+  animation: survey-ping 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .radar-dot::after,
+  .gis-pin--active .gis-pin-ring {
+    animation: none !important;
+    opacity: 0.45;
+  }
+}

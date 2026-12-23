@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 6885 >>
+stream
+0.035 0.055 0.102 rg 0 700 612 92 re f
+0.220 0.741 0.973 rg 0 697 612 3 re f
+0.82 0.87 0.92 RG 0.75 w 42 626 m 570 626 l S
+0.82 0.87 0.92 RG 0.75 w 42 560 m 570 560 l S
+0.82 0.87 0.92 RG 0.75 w 42 474 m 570 474 l S
+0.82 0.87 0.92 RG 0.75 w 42 228 m 570 228 l S
+0.82 0.87 0.92 RG 0.75 w 42 136 m 570 136 l S
+0.973 0.980 0.988 rg BT /F2 20.0 Tf 1 0 0 1 42.0 756.0 Tm (OMER ABD EL-FATAH AHMED) Tj ET
+0.220 0.741 0.973 rg BT /F1 11.0 Tf 1 0 0 1 42.0 736.0 Tm (GIS Analyst & Geospatial Developer  |  Giza, Egypt) Tj ET
+0.740 0.800 0.870 rg BT /F1 9.0 Tf 1 0 0 1 42.0 717.0 Tm (omarabdelfatah928@gmail.com  |  linkedin.com/in/omer-abd-el-fatah-8a492616  |  github.com/Omer928) Tj ET
+0.008 0.518 0.780 rg BT /F2 10.0 Tf 1 0 0 1 42.0 678.0 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.5 Tf 1 0 0 1 42.0 660.0 Tm (Mid-Level GIS Analyst with 3+ years of progressive experience delivering 8+ end-to-end geospatial projects) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.5 Tf 1 0 0 1 42.0 646.0 Tm (across enterprise PostgreSQL/PostGIS databases, Python & FME automation, web/mobile GIS, remote sensing,) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.5 Tf 1 0 0 1 42.0 632.0 Tm (GeoAI workflows, and 3D subsurface modeling. Focused on turning complex spatial data into clear decisions.) Tj ET
+0.008 0.518 0.780 rg BT /F2 10.0 Tf 1 0 0 1 42.0 610.0 Tm (KEY IMPACT METRICS) Tj ET
+0.059 0.090 0.165 rg BT /F2 14.0 Tf 1 0 0 1 42.0 590.0 Tm (8+) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.5 Tf 1 0 0 1 42.0 576.0 Tm (End-to-end GIS projects) Tj ET
+0.059 0.090 0.165 rg BT /F2 14.0 Tf 1 0 0 1 176.0 590.0 Tm (~40%) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.5 Tf 1 0 0 1 176.0 576.0 Tm (Manual effort saved \(Python/SQL\)) Tj ET
+0.059 0.090 0.165 rg BT /F2 14.0 Tf 1 0 0 1 340.0 590.0 Tm (98%) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.5 Tf 1 0 0 1 340.0 576.0 Tm (Accuracy across 500+ QC checks) Tj ET
+0.059 0.090 0.165 rg BT /F2 14.0 Tf 1 0 0 1 485.0 590.0 Tm (50,000+) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.5 Tf 1 0 0 1 485.0 576.0 Tm (Spatial records managed) Tj ET
+0.008 0.518 0.780 rg BT /F2 10.0 Tf 1 0 0 1 42.0 544.0 Tm (TECHNICAL STACK) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.0 Tf 1 0 0 1 42.0 526.0 Tm (GIS & Cartography:) Tj ET
+0.240 0.300 0.390 rg BT /F1 9.0 Tf 1 0 0 1 160.0 526.0 Tm (ArcGIS Pro, QGIS, ArcGIS Online, Mapbox / Leaflet, Utility Network & Topology, AutoCAD) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.0 Tf 1 0 0 1 42.0 511.0 Tm (Automation & Code:) Tj ET
+0.240 0.300 0.390 rg BT /F1 9.0 Tf 1 0 0 1 160.0 511.0 Tm (Python \(GeoPandas, Rasterio, ArcPy\), SQL / PostGIS, JavaScript, FME ETL, ModelBuilder, REST APIs) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.0 Tf 1 0 0 1 42.0 496.0 Tm (Remote Sensing & 3D:) Tj ET
+0.240 0.300 0.390 rg BT /F1 9.0 Tf 1 0 0 1 160.0 496.0 Tm (Google Earth Engine, Sentinel-2 / Landsat, ENVI / ERDAS, Drone Imagery & LiDAR, GeoAI, Leapfrog 3D) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.0 Tf 1 0 0 1 42.0 481.0 Tm (Data & Deployment:) Tj ET
+0.240 0.300 0.390 rg BT /F1 9.0 Tf 1 0 0 1 160.0 481.0 Tm (PostgreSQL / PostGIS, GeoServer, ArcGIS Server, Git / GitHub, Power BI / Tableau, Docker, Field Maps) Tj ET
+0.008 0.518 0.780 rg BT /F2 10.0 Tf 1 0 0 1 42.0 458.0 Tm (SELECTED EXPERIENCE & GEOSPATIAL PROJECTS) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 439.0 Tm (Agricultural Geospatial Platform - Penta-B \(Nahg DST, Sanitized Case Study\)) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 424.0 Tm (- Designed a multi-source PostGIS spatial database integrating agricultural, environmental, and sensor datasets.) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 411.0 Tm (- Applied GIS, Sentinel-2 NDVI/remote sensing, and GeoAI pipelines to track crop health and automate feature detection.) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 390.0 Tm (Smart City Utility Infrastructure & CAD-to-GIS - Penta-B \(Misk Smart City, Sanitized Case Study\)) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 375.0 Tm (- Translated CAD utility drawings into GIS-ready Utility Network layers with topology validation and attribution.) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 362.0 Tm (- Published live monitoring layers via PostgreSQL/PostGIS and GeoServer for real-time infrastructure oversight.) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 341.0 Tm (GIS Workflow Automation & Spatial QA/QC Suite \(Open-Source Demo in Portfolio\)) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 326.0 Tm (- Automated geoprocessing and database validation with Python \(ArcPy, GeoPandas\), ModelBuilder, and SQL \(~40% savings\).) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 313.0 Tm (- Built reusable GeoJSON QA/QC validator catching missing schema fields, duplicate parcel IDs, and CRS/geometry errors.) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 292.0 Tm (Drone Imagery Extraction & High-Accuracy Spatial QA/QC) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 277.0 Tm (- Digitized urban buildings and sunshades from high-resolution drone imagery in GIS/AutoCAD with FME ETL conversion.) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 50.0 264.0 Tm (- Maintained 98% spatial accuracy across 500+ audited features per project delivery.) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 250.0 Tm (3D Geological Modeling & Mining Spatial Database) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.6 Tf 1 0 0 1 50.0 236.0 Tm (- Administered 50,000+ PostgreSQL spatial records; built 10+ Leapfrog 3D geological models with satellite analysis.) Tj ET
+0.008 0.518 0.780 rg BT /F2 10.0 Tf 1 0 0 1 42.0 212.0 Tm (EDUCATION) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 193.0 Tm (Information Technology Institute \(ITI\), Cairo) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 42.0 179.0 Tm (GIS Track - Enterprise GIS, Web Mapping, Databases & Spatial Automation  |  02/2023 - 06/2023) Tj ET
+0.059 0.090 0.165 rg BT /F2 9.5 Tf 1 0 0 1 42.0 161.0 Tm (Cairo University, Cairo) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.8 Tf 1 0 0 1 42.0 147.0 Tm (B.Sc. in Earth Science - Geology, Remote Sensing & Terrain Analysis  |  09/2016 - 06/2020) Tj ET
+0.008 0.518 0.780 rg BT /F2 10.0 Tf 1 0 0 1 42.0 122.0 Tm (CERTIFICATIONS) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.0 Tf 1 0 0 1 42.0 104.0 Tm (- McKinsey Forward Program - McKinsey & Company) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.0 Tf 1 0 0 1 42.0 89.0 Tm (- Imagery in Action \(MOOC\) - Esri) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.0 Tf 1 0 0 1 42.0 74.0 Tm (- Cartography \(MOOC\) - Esri) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.0 Tf 1 0 0 1 300.0 104.0 Tm (- Going Places with Spatial Analysis \(MOOC\) - Esri) Tj ET
+0.059 0.090 0.165 rg BT /F1 9.0 Tf 1 0 0 1 300.0 89.0 Tm (- Python Bootcamp - Python Programming) Tj ET
+0.240 0.300 0.390 rg BT /F1 8.0 Tf 1 0 0 1 42.0 42.0 Tm (Live Interactive Portfolio: https://omer928.github.io/Portfolio/  |  Sanitized case studies; no confidential client data.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7333
+%%EOF
